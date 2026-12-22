@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Игры людей: карта</title>
+<meta name="claude:search" content="Интерактивный дашборд по книге Эрика Берна «Игры, в которые играют люди» и практикуму по трансактному анализу. Можно собрать диалог из состояний Родитель, Взрослый, Ребёнок, найти игру в каталоге с фразой для выхода, проверить себя и отметить задания для жизни, консультаций и блога. Спокойные приглушённые цвета, рисованные лица, стрелки.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=Caveat:wght@500..700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F3,#20292F);--sage:light-dark(#E7ECE8,#28343A);--ink:light-dark(#2F3A45,#EEF0EC);--soft:light-dark(#55616B,#B7C3C6);--par:light-dark(#D5DEE6,#3A4C5B);--adu:light-dark(#D6E3DA,#38504A);--chi:light-dark(#F3DFD6,#5A443D);--card:light-dark(#FCFBF9,#2E3A41);--line:light-dark(#C5CECB,#4A5A61);--go:light-dark(#4F7562,#A9CBB7);--stop:light-dark(#9A5A43,#EBB9A5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,Arial,sans-serif;overflow-x:clip}
+section,header{padding:clamp(32px,5vw,64px) max(5vw,16px)}section>*,header>*{max-width:1180px;margin-inline:auto}
+.s{background:var(--sage)}h1{font-size:clamp(32px,5vw,50px);line-height:1.08;font-weight:600;margin-block:0 10px;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;font-weight:600;margin-block:0 8px;letter-spacing:-.01em}h3{font-size:18px;line-height:1.3;margin:0;font-weight:600}
+p{margin:0}.lead{color:var(--soft);max-width:680px;margin-bottom:24px}section>.lead{margin-inline:auto;max-width:1180px}
+.say{font-family:Caveat,cursive;font-size:26px;line-height:1.15;font-weight:600}.sm{font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--card);border-radius:20px;padding:20px}.par{background:var(--par)}.adu{background:var(--adu)}.chi{background:var(--chi)}
+button,input{font:inherit;color:inherit}button{min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:8px 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,16px);display:flex;gap:4px;overflow-x:auto}nav a{flex:none;color:inherit;text-decoration:none;padding:11px 12px;border-radius:12px;font-size:15px}nav a:hover{background:var(--sage)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav aria-label="Разделы"><a href="#talk">Диалог</a><a href="#ideas">Суть глав</a><a href="#games">Каталог игр</a><a href="#test">Проверь себя</a><a href="#use">Применять</a><a href="#care">Осторожно</a></nav>
+
+<style>
+#lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+#stage{width:100%;height:auto;display:block}#stage .f{cursor:pointer}#stage .f:focus-visible{outline:none}#stage .f:focus-visible .ring{stroke:var(--go);stroke-width:6}
+#out{border-radius:24px;padding:24px;display:grid;gap:12px}#who{display:grid;grid-template-columns:1fr 1fr;gap:10px}#who .bar{margin:6px 0 0;flex-direction:column}#who button{width:100%}
+@media(max-width:760px){#lab{grid-template-columns:minmax(0,1fr)}#stage{max-width:460px;margin:auto}}
+</style>
+<header class="s" id="talk"><h1>Кто сейчас говорит внутри вас?</h1>
+<p class="lead" style="margin-inline:auto;max-width:1180px">Муж спрашивает про запонки. Выберите, какое состояние спрашивает и какое отвечает, и посмотрите, что станет с разговором.</p>
+<div id="lab"><svg id="stage" viewBox="0 0 560 600" role="group" aria-label="Два собеседника и их состояния"></svg>
+<div><div id="who"><div><b>Спрашивает</b><div class="bar" id="ba"></div></div><div><b>Отвечает</b><div class="bar" id="bb"></div></div></div>
+<div id="out" class="adu" style="margin-top:16px" aria-live="polite"></div></div></div>
+<p class="sm" style="margin-top:14px">Реплики про запонки «На столе» и «Вечно я виновата» взяты у Берна, остальные придуманы для тренировки.</p></header>
+
+<style>.idea{display:grid;gap:10px;align-content:start}.idea svg{width:54px;height:54px}.idea .do{border-top:1.5px solid var(--line);padding-top:10px}</style>
+<section id="ideas"><h2>Девять мыслей, которые стоит выучить</h2><p class="lead">По порядку глав. Внизу каждой карточки: как применить уже сегодня.</p><div class="grid" id="il"></div></section>
+
+<style>#q{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--line);border-radius:23px;background:var(--card);padding:8px 20px;margin-bottom:12px;display:block}#gl{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.game{display:grid;gap:8px;align-content:start}.step{border-radius:14px;padding:12px 14px}.step b{display:block;font-size:14px;font-weight:600;color:var(--soft)}.dn{width:18px;height:18px;margin:-2px auto;display:block}</style>
+<section id="games" class="s"><h2>Каталог игр: как звучит, что под этим, как выйти</h2><p class="lead">Ищите по фразе или ситуации, например «совет», «обида», «начальник».</p>
+<div style="max-width:1180px"><input id="q" type="search" placeholder="Поиск по играм" aria-label="Поиск по играм"><div class="bar" id="gf"></div><p class="sm" id="gc" style="margin-bottom:12px" aria-live="polite"></p></div><div class="grid" id="gl"></div></section>
+
+<style>#quiz{max-width:760px;margin-inline:0}#qa{display:grid;gap:10px;margin-top:16px}#qa button{text-align:left;border-radius:16px;padding:12px 18px}#qa .ok{background:var(--adu);border-color:var(--go)}#qa .no{background:var(--chi);border-color:var(--stop)}</style>
+<section id="test"><h2>Узнаете игру с первой фразы?</h2><p class="lead">Восемь коротких ситуаций. После ответа появится объяснение.</p><div style="max-width:1180px"><div id="quiz" class="card" style="background:var(--sage);padding:clamp(20px,3vw,32px)"></div></div></section>
+
+<style>#ul{display:grid;gap:10px}.tick{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 18px;cursor:pointer}.tick input{width:24px;height:24px;flex:none;accent-color:#5E8470;margin:2px 0 0}.tick:has(:checked){background:var(--adu)}#pr{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:4px 0 16px;max-width:420px}#pr i{display:block;height:100%;background:var(--go)}</style>
+<section id="use" class="s"><h2>Как применять</h2><p class="lead">Отмечайте сделанное. Отметки хранятся только в этом браузере.</p><div style="max-width:1180px"><div class="bar" id="ut"></div><p class="sm" id="up"></p><div id="pr"><i></i></div></div><div id="ul"></div></section>
+
+<section id="care"><h2>Что говорить осторожно</h2><p class="lead">Книга вышла в 1964 году. Модель общения помогает до сих пор, часть выводов о людях устарела.</p>
+<div class="grid">
+<div class="card chi"><h3>Зависимость не игра</h3><p>Берн описывал «Алкоголика» через роли. Сегодня зависимость считают заболеванием, её лечат специалисты.</p></div>
+<div class="card par"><h3>Насилие не игра</h3><p>Не ищите «выигрыш» у пострадавшего. Сначала безопасность и помощь.</p></div>
+<div class="card chi"><h3>Психозы, астма, ориентация</h3><p>Объяснять их семейными играми нельзя. Гомосексуальность не расстройство.</p></div>
+<div class="card par"><h3>Третья степень игры</h3><p>Больница, суд, угроза жизни. Здесь нужен специалист, а не фраза из каталога.</p></div>
+<div class="card chi"><h3>Резко отнять игру</h3><p>Игра могла быть опорой. Берн предупреждает об отчаянии и ухудшении у близкого. Сначала замена, потом отказ.</p></div>
+<div class="card par"><h3>Где практикум расходится с книгой</h3><p>«Гость-растяпа»: в практикуме советуют гнев, у Берна спокойствие, потому что гнев даёт гостю выигрыш. Проценты на слайде о контакте условные, в книге их нет.</p></div>
+</div><p class="sm" style="margin-top:28px">Источники: Э. Берн, «Игры, в которые играют люди»; «Практикум по трансактному анализу». Современные оценки, вопросы к клиенту и задания добавлены к материалу книг.</p></section>
+
+<script>{
+const $=i=>document.getElementById(i),I='#2F3A45',W='#F7F6F3';
+const face={P:`<circle cy="-108" r="26" fill="#557088"/><circle r="100" fill="#557088"/><g fill="none" stroke="${W}" stroke-width="6" stroke-linecap="round"><circle cx="-36" cy="-6" r="24"/><circle cx="36" cy="-6" r="24"/><path d="M-12 -6H12M-62 -46L-22 -40M62 -46L22 -40M-22 46H22"/></g><circle cx="-36" cy="-4" r="6" fill="${W}"/><circle cx="36" cy="-4" r="6" fill="${W}"/>`,
+A:`<circle r="100" fill="#9DBBA9"/><path d="M-91 -40Q-30 -44 6 -82Q36 -44 91 -40A100 100 0 0 0 -91 -40Z" fill="#6E917C"/><circle cx="-34" cy="-2" r="8" fill="${I}"/><circle cx="34" cy="-2" r="8" fill="${I}"/><path d="M-26 38Q0 56 26 38" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/>`,
+C:`<path d="M0 -96Q-14 -138 18 -140M4 -96Q12 -124 46 -120" fill="none" stroke="#C58A73" stroke-width="10" stroke-linecap="round"/><circle r="100" fill="#EBC0AE"/><circle cx="-34" cy="-10" r="9" fill="${I}"/><circle cx="34" cy="-10" r="9" fill="${I}"/><circle cx="-60" cy="20" r="14" fill="#DB9D87"/><circle cx="60" cy="20" r="14" fill="#DB9D87"/><path d="M-28 28Q0 72 28 28Z" fill="${I}"/>`};
+const N={P:'Родитель',A:'Взрослый',C:'Ребёнок'},Y={P:115,A:310,C:505};
+/* состояние -> к кому обращено, реплика */
+const ask={P:{to:'C',t:'«Опять ты куда-то засунула мои запонки!»'},A:{to:'A',t:'«Не знаешь, где мои запонки?»'},C:{to:'P',t:'«Ну где мои запонки?! Найди, я без тебя пропаду…»'}};
+const ans={P:{to:'C',t:'«Почему ты никогда не знаешь, где твои вещи?»'},A:{to:'A',t:'«Лежат на столе».'},C:{to:'P',t:'«Вечно я у тебя во всём виновата!»'}};
+let a='A',b='C';
+const arrow=(x1,y1,x2,y2,c,d)=>{const t=Math.atan2(y2-y1,x2-x1),p=s=>`${x2-18*Math.cos(t+s*.55)} ${y2-18*Math.sin(t+s*.55)}`;return `<g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M${x1} ${y1}L${x2} ${y2}" ${d?'stroke-dasharray="14 12"':''}/><path d="M${p(1)}L${x2} ${y2}L${p(-1)}"/></g>`};
+const seg=(x1,y1,x2,y2,off,c,d)=>{const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,k=86;return arrow(x1+ux*k,y1+uy*k+off,x2-ux*k,y2-uy*k+off,c,d)};
+const verdict=()=>{const q=ask[a],r=ans[b];
+ if(q.to===b&&r.to===a)return a==='A'?['adu','Стрелки параллельны','Спокойный разговор двух Взрослых. Может длиться сколько угодно.','Так и держать.']:['par','Стрелки параллельны, но…','Разговор идёт гладко: один отчитывает или просит, другой подстраивается. Это удобно, но так начинаются игры.','Если надоело: ответьте фактом, как Взрослый.'];
+ return ['chi','Стрелки разошлись','Ответ пришёл не оттуда, откуда ждали. Тема запонок закончилась, начинается ссора или обида.',b==='A'?'Здесь это к лучшему: спокойный факт может остановить ссору.':'Отложите тему. Сначала вернитесь ко Взрослому: «Я не виню. Мне нужно найти запонки».']};
+const draw=()=>{const q=ask[a],r=ans[b],good=q.to===b&&r.to===a;let h='<path d="M100 115V505M460 115V505" stroke="var(--line)" stroke-width="5"/>';
+ h+=seg(100,Y[a],460,Y[q.to],good?-10:0,'var(--go)')+seg(460,Y[b],100,Y[r.to],good?10:0,good?'var(--go)':'var(--stop)',!good);
+ for(const [x,s,n] of [[100,a,'a'],[460,b,'b']])for(const k of 'PAC')h+=`<g class="f" data-n="${n}" data-k="${k}" transform="translate(${x} ${Y[k]})"><circle class="ring" r="72" fill="var(--sage)"/><g transform="scale(.66)" opacity="${s===k?1:.32}">${face[k]}</g></g>`;
+ $('stage').innerHTML=h;const v=verdict();$('out').className=v[0];
+ $('out').innerHTML=`<p class="say">${q.t}</p><p class="say">${r.t}</p><h3>${v[1]}</h3><p>${v[2]}</p><p><b>${v[3]}</b></p>`;
+ for(const [id,s] of [['ba',a],['bb',b]])$(id).innerHTML=[...'PAC'].map(k=>`<button data-n="${id[1]}" data-k="${k}" aria-pressed="${s===k}">${N[k]}</button>`).join('')};
+const pick=e=>{const t=e.target.closest('[data-k]');if(!t)return;const {n,k}=t.dataset,btn=t.tagName==='BUTTON';if(n==='a')a=k;else b=k;draw();if(btn)document.querySelector(`button[data-n=${n}][data-k=${k}]`).focus()};
+$('lab').addEventListener('click',pick);draw();
+
+const L=`fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`,ic=p=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g ${L}><path d="${p}"/></g></svg>`;
+const ideas=[
+['adu','M34 24A16 16 0 1 0 34.1 24M12 88Q12 62 34 62Q56 62 56 88M56 70L74 56L70 30M58 26Q60 14 70 12','Всем нужны «поглаживания»','Это любой знак «я тебя вижу»: взгляд, имя, похвала. Упрёк тоже считается.','Скажите трём людям что-то тёплое и конкретное.','Процесс общения'],
+['par','M50 12A38 38 0 1 0 50.1 12M50 28V52L66 62','Мы боимся пустого времени','Ритуал, разговор ни о чём, игра, близость. Чем дальше по списку, тем больше риска и тепла.','Заметьте, чем вы заполняете паузу.','Структурирование времени'],
+['chi','M50 6A16 16 0 1 0 50.1 6M50 36A16 16 0 1 0 50.1 36M50 66A16 16 0 1 0 50.1 66','В каждом живут трое','Родитель заботится и запрещает, Взрослый считает, Ребёнок радуется и бунтует. Нужны все.','Спросите: сколько мне сейчас лет по ощущению?','Структурный анализ'],
+['par','M14 36H82M68 22L84 36L68 50M86 68H18M32 54L16 68L32 82','Параллельно или накрест','Пока ответ приходит оттуда, откуда ждали, разговор идёт. Иначе он ломается.','Сломалось? Сначала чините тон, потом тему.','Трансакционный анализ'],
+['adu','M34 24A16 16 0 1 0 34.1 24M66 24A16 16 0 1 0 66.1 24M12 84Q12 60 34 60Q50 60 50 74Q50 60 66 60Q88 60 88 84','«Привет» ведёт счёт','После месяца отпуска одного «привет» мало: человек ждёт накопившегося внимания.','Вернулся коллега? Задайте на вопрос больше.','Процедуры и ритуалы'],
+['chi','M18 22Q50 34 82 22Q88 86 50 88Q12 86 18 22ZM32 48Q38 42 44 48M56 48Q62 42 68 48M36 64Q50 78 64 64','Игра: ловушка с выигрышем','Повторяется, выглядит прилично, внутри скрытый мотив. Играют обычно неосознанно.','Ищите чувство, которым всё кончается каждый раз.','Игры'],
+['par','M30 16H70V40Q70 60 50 60Q30 60 30 40ZM30 24H14Q14 46 32 46M70 24H86Q86 46 68 46M50 60V78M32 84H68','Игру держит выгода','Миссис Уайт винила мужа, что не танцует. Он разрешил, и стало ясно: она боится танцевать на людях.','Спросите: от чего меня бережёт эта ссора?','Типичная игра'],
+['chi','M50 14A14 14 0 1 0 50.1 14M24 88Q24 52 50 52Q76 52 76 88M50 52V88','Игры передаются по наследству','Дети учатся играм в семье так же, как речи. Но цепочку можно прервать.','Вспомните: кто в семье говорил эту же фразу?','Значение игр'],
+['adu','M50 90V58M50 10A24 24 0 1 0 50.1 10M24 90H76','За играми есть свобода','Включённость, спонтанность, близость. Видеть самому, выбирать самому, быть искренним.','Двадцать минут без телефона. Просто смотрите.','Независимость']];
+$('il').innerHTML=ideas.map(([c,p,h,t,d,s])=>`<article class="card idea ${c}">${ic(p)}<h3>${h}</h3><p>${t}</p><p class="do"><b>Сегодня:</b> ${d}</p><p class="sm">Глава «${s}»</p></article>`).join('');
+
+const fam={all:'Все',home:'Дома',comp:'В компании',work:'На работе',psy:'В кабинете психолога',love:'Флирт и близость',good:'Хорошие игры'};
+const G=[
+['Да, но…','comp work psy home','«Дай совет!» И каждый совет: «Да, но…»','Доказать, что никто не может помочь. Выигрыш наступает в тишине.','«Это правда трудно. А что вы сами собираетесь делать?»'],
+['Если бы не ты','home','«Если бы не ты, я бы давно…»','Партнёр запрещает то, чего я сама боюсь.','Снять запрет: «Пожалуйста, делай».'],
+['Посмотри, что я из-за тебя сделал','home work','Вошли с вопросом, он уронил кисть и накричал. На работе: «Это вы мне так посоветовали».','«Оставьте меня в покое» и «я ни в чём не виноват».','Дать побыть одному. А решение пусть принимает сам.'],
+['Загнанная домохозяйка','home','«Я всё сама!» И ещё одно дело сверху.','Угодить внутреннему критику и роли измотанной.','Одна роль за раз: повар или гостья, не обе сразу.'],
+['Тупик','home','Собирались в кино, поссорились из-за мелочи: «Иди один!»','Обида помогает избежать близости вечером.','Передумать, взять под руку и пойти вместе.'],
+['Судебное разбирательство','home psy','«Послушайте, что она вчера сделала!»','«Скажите, что прав я», а внутри сомнение.','Говорить друг другу «я» и «ты», без «он» и «она».'],
+['Дорогая','home comp','Колкая история при гостях: «Правда, дорогая?»','Укол под видом нежности.','«Да, милый». Или прямо: «Не называй меня так, когда шутишь надо мной».'],
+['Видишь, как я старался','home psy','Ходит на терапию пары, а сам уже всё решил.','Получить право сказать: «Я пытался».','Психологу: принять обоих вместе и прояснить, чего хочет каждый.'],
+['Скандал','home love','Слово за слово, и хлопает дверь.','Держать дистанцию, когда близость пугает.','Не доводить до хлопка двери: пауза до ссоры, а не после.'],
+['Подумайте, какой ужас!','comp work','«Вы не поверите, что со мной случилось!» И так каждый раз.','На словах отчаяние, в глубине удовольствие от сочувствия.','Посочувствовать один раз и спросить о следующем шаге.'],
+['Изъян','comp work','«Всё неплохо, но вы видели её туфли?»','«Я плохой» превращается в «они плохие».','Не искать изъян вместе. Спросить: «А что тебе понравилось?»'],
+['Гость-растяпа','comp','Пролил, сломал, прожёг: «Ой, извините!»','«Я безобразничаю, а ты обязан простить».','Спокойно: «Ничего, только извиняться не надо». Гнев даёт ему выигрыш.'],
+['Ну что, попался, негодяй!','work home','Лишние четыре доллара в счёте и длинное гневное письмо.','Копил злость и ждал законного повода.','Заранее оговорить все детали и строго их держаться.'],
+['Бейте меня','work comp','«Только не ругайте меня…» И снова опоздал.','«Ну почему это всегда со мной?» Гордость своими бедами.','Не ругать и не спасать. Спокойно назвать правило и следствие.'],
+['Должник','home','Кредит как цель жизни: «Если бы не долги…»','Долг даёт смысл и оправдание.','Честный счёт и платежи в срок. Подумать о цели после долга.'],
+['Дурачок','work comp','«Ой, я такой глупый, опять всё перепутал».','Чем меньше знаю, тем меньше спрос.','Не смеяться и не ругать. Уважать то, что получается.'],
+['Я всего лишь пытаюсь помочь вам','psy work home','Десятый совет, и опять «не помогло».','Помощник доказывает, что люди неблагодарны.','Предложить умение, а решение оставить человеку.'],
+['Калека («Деревянная нога»)','psy work','«Чего вы хотите от человека с такой травмой?»','Диагноз или прошлое как разрешение не меняться.','«Я ничего не хочу. А чего вы сами от себя хотите?»'],
+['Крестьянка','psy','«Вы великолепны!» И ничего не выполняет.','Восхищение вместо работы.','Спрашивать о делах, а не о впечатлении. Меньше советов.'],
+['Психиатрия','psy','Меняет специалистов, говорит терминами, всё понимает.','Научиться болеть умнее, а не выздороветь.','Открыто обсудить: что изменилось за месяц в жизни?'],
+['Динамо','love','Даёт надежду, потом: «За кого вы меня принимаете?»','Удовольствие от отказа.','Отличать чувство от хода. «Нет» всегда значит «нет»: просто отойти.'],
+['Кавалер','good love','Красивый комплимент без намерений.','Показать мастерство и порадовать.','Выходить не нужно. Оцените и поблагодарите.'],
+['Рад помочь вам','good work','Помогает много и охотно, мотив может быть смешанным.','Престиж, искупление, дружба на будущее.','Поблагодарить за дело. Польза настоящая.'],
+['Местный мудрец','good','Человек с опытом слушает и помогает соседям.','Быть нужным.','Поддержать. Берн считает эту роль полезной.']];
+let f='all';
+const norm=s=>s.toLowerCase().replace(/ё/g,'е'),tags={'Да, но…':'совет подруга жалоба','Скандал':'ссора подросток','Тупик':'обида ссора','Ну что, попался, негодяй!':'начальник ошибка злость','Посмотри, что я из-за тебя сделал':'начальник вина','Изъян':'критика сплетни','Подумайте, какой ужас!':'жалоба','Если бы не ты':'жалоба муж запрет','Бейте меня':'начальник увольнение','Дорогая':'обида насмешка'};
+const own=['Скандал','Подумайте, какой ужас!','Изъян','Бейте меня','Психиатрия'];
+const dn=`<svg class="dn" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2V17M4 11L10 17L16 11" fill="none" stroke="var(--go)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const games=()=>{const q=norm($('q').value.trim()),r=G.filter(g=>(f==='all'||g[1].split(' ').includes(f))&&norm(g.join(' ')+(tags[g[0]]||'')).includes(q));
+ $('gf').innerHTML=Object.entries(fam).map(([k,v])=>`<button data-f="${k}" aria-pressed="${k===f}">${v}</button>`).join('');
+ $('gc').textContent=r.length?`Показано игр: ${r.length} из ${G.length}`:'Ничего не нашлось. Попробуйте другое слово или «Все».';
+ $('gl').innerHTML=r.map(g=>`<article class="card game"><h3>${g[0]}</h3><div class="step chi"><b>Как звучит</b>${g[2]}</div>${dn}<div class="step par"><b>Что под этим</b>${g[3]}</div>${dn}<div class="step adu"><b>${g[1].includes('good')?'Что делать':own.includes(g[0])?'Как выйти (совет добавлен, у Берна его нет)':'Как выйти'}</b>${g[4]}</div></article>`).join('')};
+$('q').addEventListener('input',games);$('gf').addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(t){f=t.dataset.f;games();document.querySelector(`[data-f=${f}]`).focus()}});games();
+
+const Q=[
+['«Я бы пошла учиться, но муж против». Муж сказал: «Иди». Она расстроилась.',['Если бы не ты','Да, но…','Тупик'],0,'Запрет защищал её от собственного страха.'],
+['Коллега просит совета. Вы предложили пять вариантов, ни один не подошёл.',['Изъян','Да, но…','Дурачок'],1,'Цель не решение, а победа над советчиками. Верните вопрос.'],
+['«Где отчёт?» «Вечно я у вас во всём виноват!» Что произошло?',['Стрелки пересеклись','Стрелки параллельны','Это ритуал'],0,'Взрослый спросил Взрослого, а ответил Ребёнок Родителю.'],
+['Гость в третий раз что-то разбил и мило извинился. Что делать по Берну?',['Накричать','Сказать «ничего страшного»','Спокойно попросить не извиняться'],2,'Гнев и прощение дают ему выигрыш. Спокойный отказ от извинений останавливает игру.'],
+['Клиент: «Что вы хотите от человека с таким детством?» Взрослый ответ:',['«Бедный вы мой»','«А чего вы сами от себя хотите?»','«Хватит оправдываться»'],1,'Первый ответ доброго Родителя, третий сурового. Оба продолжают игру.'],
+['«Шапку надень!» Кто говорит?',['Родитель','Взрослый','Ребёнок'],0,'Забота и указание вместе: голос тех, кто нас растил.'],
+['Нашёл мелкую ошибку в счёте и с восторгом устроил разнос.',['Бейте меня','Ну что, попался, негодяй!','Скандал'],1,'Повод маленький, злость старая.'],
+['Что отличает игру от обычной просьбы?',['В игре всегда весело','В игре есть скрытый мотив и выигрыш','В игре всегда двое'],1,'Если просил утешения и получил, это честная операция. Если повернул его против утешителя, это игра.']];
+let qi=0,sc=0,done=false;
+const quiz=()=>{if(qi===Q.length){$('quiz').innerHTML=`<h3>Верно ${sc} из ${Q.length}</h3><p style="margin:10px 0 16px">${sc>6?'Отлично. Теперь самое трудное: замечать это у себя.':'Хорошее начало. Загляните в каталог и попробуйте ещё раз.'}</p><button id="again">Пройти ещё раз</button>`;$('again').onclick=()=>{qi=sc=0;quiz()};return}
+ const [t,o]=Q[qi];done=false;$('quiz').innerHTML=`<p class="sm">Вопрос ${qi+1} из ${Q.length}</p><p style="font-size:20px;line-height:1.35;font-weight:600;margin-top:6px">${t}</p><div id="qa">${o.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div id="qe" aria-live="polite" style="margin-top:16px"></div>`};
+$('quiz').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t||done)return;done=true;const [, ,r,x]=Q[qi],i=+t.dataset.i;if(i===r)sc++;document.querySelectorAll('#qa button').forEach((b,j)=>{if(j===r)b.className='ok';else if(j===i)b.className='no'});
+ $('qe').innerHTML=`<p><b>${i===r?'Верно.':'Не совсем.'}</b> ${x}</p><button id="nx" style="margin-top:12px">${qi<Q.length-1?'Дальше':'Результат'}</button>`;$('nx').onclick=()=>{qi++;quiz()};$('nx').focus({preventScroll:true})});quiz();
+
+const U={life:['Для жизни',['Понедельник: сказать трём людям тёплое и конкретное','Вторник: трижды отметить, кто во мне говорит','Среда: на жалобу спросить «А что ты сам думаешь делать?»','Четверг: заменить «из-за тебя» на «я злюсь» и «мне нужно»','Пятница: двадцать минут без телефона, просто смотреть и слушать','Найти свою любимую игру и её выигрыш','Не говорить близким «ты сейчас играешь»: это новая игра']],
+psy:['Для консультаций',['Что повторяется снова и снова?','С чего начинается, что потом, чем заканчивается?','Какое чувство в конце? Оно знакомо с детства?','Чего удаётся избежать благодаря этому?','Что это доказывает о людях и о вас?','Какой привычный ход вы можете не сделать?','Как получить то же тепло прямо?','Проверить себя: я не Спаситель и не Судья в этой истории?']],
+blog:['Для блога',['«Почему ваши советы никто не слушает»: муж и ремонт (карусель готова)','«Она винила мужа, что не танцует. А он разрешил»: миссис Уайт','«Почему коллега обиделся после отпуска»: счёт «приветов»','«Как одна фраза заставляет купить дороже»: продавец','«Скандал из-за четырёх долларов»: водопроводчик и счёт','«Куда вы всё время спешите?»: экспресс и скамья в парке','«Три человека внутри вас отвечают начальнику»: три голоса, один отчёт']]};
+let u='life',T={};try{T=JSON.parse(localStorage.getItem('igry-ticks')||'{}')||{}}catch{}
+const use=()=>{$('ut').innerHTML=Object.entries(U).map(([k,v])=>`<button data-u="${k}" aria-pressed="${k===u}">${v[0]}</button>`).join('');const l=U[u][1];$('ul').innerHTML=l.map((x,i)=>`<label class="tick"><input type="checkbox" id="t-${u}-${i}" ${T[u+i]?'checked':''}><span>${x}</span></label>`).join('');prog()};
+const prog=()=>{const l=U[u][1],n=l.filter((_,i)=>T[u+i]).length;$('up').textContent=`Отмечено ${n} из ${l.length}`;$('pr').firstChild.style.width=n/l.length*100+'%'};
+$('ut').addEventListener('click',e=>{const t=e.target.closest('[data-u]');if(t){u=t.dataset.u;use();document.querySelector(`[data-u=${u}]`).focus()}});
+$('ul').addEventListener('change',e=>{T[u+e.target.id.split('-')[2]]=e.target.checked;try{localStorage.setItem('igry-ticks',JSON.stringify(T))}catch{}prog()});use();
+window.claude?.hot?.snapshot(()=>({a,b,f,u,q:$('q').value,qi,sc}));window.claude?.hot?.ready?.(d=>{if(d?.a){({a,b,f,u,qi,sc}=d);$('q').value=d.q||'';draw();games();use();quiz()}});
+addEventListener('claude:export',e=>e.detail.setRows('#gl',G.map(g=>({'Игра':g[0],'Как звучит':g[2],'Что под этим':g[3],'Как выйти':g[4]}))));
+}</script></body></html>
